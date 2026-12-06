@@ -191,6 +191,17 @@ const generalMessage =
   }
 });
 
+/* Instagram: tab baru hanya di perangkat berpointer presisi.
+   Di mobile, biarkan navigasi di tab yang sama supaya app link Instagram
+   terbuka, bukan tab browser baru. */
+const igLink = document.getElementById("igLink");
+const isDesktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if (igLink && isDesktopPointer) {
+  igLink.target = "_blank";
+  igLink.rel = "noopener";
+}
+
 /* ---------------------------------------------------------- reveal on scroll */
 
 const revealItems = document.querySelectorAll("[data-reveal]");
